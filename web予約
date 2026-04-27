@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>最短予約枠リスト</title>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="max-w-md mx-auto min-h-screen bg-white shadow-lg flex flex-col">
+        <div class="p-4 border-b bg-white sticky top-0 z-10">
+            <h1 class="text-center font-bold text-lg">最短予約可能枠</h1>
+            <p class="text-center text-xs text-gray-500">お急ぎの方はこちらから選択してください</p>
+        </div>
+
+        <div class="p-4 flex-grow">
+            <div class="mb-6">
+                <div class="flex items-center mb-3">
+                    <span class="bg-red-100 text-red-600 text-xs font-bold px-2 py-1 rounded mr-2">今日</span>
+                    <h2 class="font-bold">4月27日(月)</h2>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button class="flex justify-between items-center p-3 border-2 border-blue-600 rounded-xl bg-blue-50" onclick="selectSlot('4/27(月) 14:30')">
+                        <span class="font-bold text-blue-700">14:30</span>
+                        <span class="text-xs bg-blue-600 text-white px-2 py-1 rounded-full">残り1枠</span>
+                    </button>
+                    <button class="flex justify-between items-center p-3 border-2 border-blue-600 rounded-xl bg-blue-50" onclick="selectSlot('4/27(月) 16:00')">
+                        <span class="font-bold text-blue-700">16:00</span>
+                        <span class="text-xs bg-blue-600 text-white px-2 py-1 rounded-full">残り2枠</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <div class="flex items-center mb-3 text-gray-600">
+                    <h2 class="font-bold pl-1">4月28日(火)</h2>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button class="flex justify-between items-center p-3 border border-gray-200 rounded-xl" onclick="selectSlot('4/28(火) 09:30')">
+                        <span class="font-bold">09:30</span>
+                        <span class="text-xs text-green-600">空きあり</span>
+                    </button>
+                    <button class="flex justify-between items-center p-3 border border-gray-200 rounded-xl" onclick="selectSlot('4/28(火) 10:30')">
+                        <span class="font-bold">10:30</span>
+                        <span class="text-xs text-green-600">空きあり</span>
+                    </button>
+                    <button class="flex justify-between items-center p-3 border border-gray-200 rounded-xl" onclick="selectSlot('4/28(火) 15:00')">
+                        <span class="font-bold">15:00</span>
+                        <span class="text-xs text-green-600">空きあり</span>
+                    </button>
+                </div>
+            </div>
+
+            <button class="w-full py-3 text-sm text-blue-600 font-medium border border-blue-200 rounded-lg hover:bg-blue-50">
+                上記以外の日付（カレンダー）から選ぶ
+            </button>
+        </div>
+
+        <div id="confirm-modal" class="fixed inset-0 bg-black/50 hidden flex items-center justify-center p-4 z-50">
+            <div class="bg-white w-full max-w-sm rounded-2xl p-6">
+                <h3 class="text-lg font-bold mb-4 text-center">この内容で予約しますか？</h3>
+                <div class="bg-gray-100 p-4 rounded-xl mb-6">
+                    <p class="text-sm text-gray-500">予約日時</p>
+                    <p id="selected-datetime" class="text-xl font-bold text-blue-600"></p>
+                </div>
+                <button class="w-full py-4 bg-blue-600 text-white rounded-xl font-bold mb-3 shadow-lg" onclick="alert('予約完了')">確定する</button>
+                <button class="w-full py-2 text-gray-500 text-sm" onclick="closeModal()">戻って選び直す</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function selectSlot(datetime) {
+            document.getElementById('selected-datetime').innerText = datetime;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+        function closeModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
